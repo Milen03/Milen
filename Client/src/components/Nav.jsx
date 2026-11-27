@@ -1,112 +1,142 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Dialog, DialogPanel } from '@headlessui/react'
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
-import { FaCode, FaCertificate, FaProjectDiagram, FaUser, FaEnvelope } from 'react-icons/fa'
 
-const navLinks=[
-    {name:"Skills", href:"#skills", icon:FaCode},
-    {name:"Summary",href:'#summary', icon:FaUser},
-    { name: 'Projects', href: '#projects', icon: FaProjectDiagram },
-    { name: 'Certificates', href: '#certificates', icon: FaCertificate },
-    { name: 'Contact', href: '#contact', icon: FaEnvelope },
-   
+const navLinks = [
+    { name: 'Services', href: '#services' },
+    { name: 'Work', href: '#work' },
+    { name: 'Process', href: '#process' },
+    { name: 'About', href: '#about' },
+    { name: 'Contact', href: '#contact' },
 ]
 
-// ...existing code...
+function Logo() {
+    return (
+        <a href="#top" className="text-lg font-semibold tracking-tight">
+            milen<span className="text-mint">.dev</span>
+        </a>
+    )
+}
 
 export default function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+    const [scrolled, setScrolled] = useState(false)
+    const [active, setActive] = useState('')
 
-  return (
-    <header className="sticky top-0 z-50 bg-[#0a0a0b]/95 backdrop-blur-md border-b border-white/10">
-     <nav className="flex items-center justify-between px-4 sm:px-8 py-4 max-w-6xl mx-auto" aria-label="Global">
-        
-        {/* Лого */}
-         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-center justify-center">
-            <span className="text-white font-bold text-sm"><a href="#">MA</a></span>
-          </div>
-          <a href="#" className="text-lg font-bold text-white hover:text-blue-400 transition">
-            Milen.dev
-          </a>
-        </div>
+    // Solid background once the page is scrolled
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 20)
+        onScroll()
+        window.addEventListener('scroll', onScroll, { passive: true })
+        return () => window.removeEventListener('scroll', onScroll)
+    }, [])
 
-        {/* Desktop Menu */}
-       <div className="hidden lg:flex items-center gap-8">
-          {navLinks.map((item) => {
-            const Icon = item.icon
-            return (
-              <a
-                key={item.name}
-                href={item.href}
-                className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors group"
-              >
-                <Icon className="w-4 h-4 group-hover:text-blue-400 transition" />
-                <span className="relative">
-                  {item.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-purple-400 group-hover:w-full transition-all duration-300"></span>
-                </span>
-              </a>
-            )
-          })}
-        </div>
+    // Highlight the link of the section currently in view
+    useEffect(() => {
+        const sections = navLinks
+            .map((link) => document.querySelector(link.href))
+            .filter(Boolean)
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) setActive(`#${entry.target.id}`)
+                })
+            },
+            { rootMargin: '-45% 0px -50% 0px' }
+        )
+        sections.forEach((section) => observer.observe(section))
+        return () => observer.disconnect()
+    }, [])
 
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen(true)}
-          className="lg:hidden inline-flex items-center justify-center rounded-xl p-3 bg-white/10 text-white hover:bg-white/20 transition-all active:scale-95"
+    return (
+        <header
+            className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+                scrolled ? 'bg-ink/85 backdrop-blur-md border-b border-line' : 'bg-transparent border-b border-transparent'
+            }`}
         >
-          <span className="sr-only">Open main menu</span>
-          <Bars3Icon className="h-7 w-7" aria-hidden="true" />
-        </button>
-        
-      </nav>
-
-      {/* Mobile Menu */}
-      <Dialog as="div" className="lg:hidden" open={mobileMenuOpen} onClose={setMobileMenuOpen}>
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" />
-        <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-[#0a0a0b] px-6 py-6 border-l border-white/10">
-          
-          {/* Mobile Header */}
-          <div className="flex items-center justify-between mb-8">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm">MA</span>
-              </div>
-              <span className="text-lg font-bold text-white">Milen.dev</span>
-            </div>
-            <button
-              type="button"
-              className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition"
-              onClick={() => setMobileMenuOpen(false)}
+            <nav
+                className={`flex items-center justify-between px-4 sm:px-8 max-w-6xl mx-auto transition-all duration-300 ${
+                    scrolled ? 'py-3' : 'py-5'
+                }`}
+                aria-label="Global"
             >
-              <XMarkIcon className="h-6 w-6" aria-hidden="true" />
-            </button>
-          </div>
+                <Logo />
 
-          {/* Mobile Links */}
-          <div className="space-y-2">
-            {navLinks.map((item) => {
-              const Icon = item.icon
-              return (
+                <div className="hidden lg:flex items-center gap-1">
+                    {navLinks.map((item) => (
+                        <a
+                            key={item.name}
+                            href={item.href}
+                            className={`relative px-4 py-2 text-sm transition-colors ${
+                                active === item.href ? 'text-white' : 'text-gray-400 hover:text-white'
+                            }`}
+                        >
+                            {item.name}
+                            <span
+                                className={`absolute left-4 right-4 -bottom-0.5 h-px bg-mint origin-left transition-transform duration-300 ${
+                                    active === item.href ? 'scale-x-100' : 'scale-x-0'
+                                }`}
+                            />
+                        </a>
+                    ))}
+                </div>
+
                 <a
-                  key={item.name}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-4 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition"
+                    href="#contact"
+                    className="hidden lg:inline-flex items-center gap-2 rounded-full bg-white text-ink px-5 py-2 text-sm font-medium hover:bg-mint transition-colors"
                 >
-                  <Icon className="w-5 h-5 text-blue-400" />
-                  <span className="text-lg">{item.name}</span>
+                    Start a project
                 </a>
-              )
-            })}
-          </div>
 
-          {/* Mobile Contact Button */}
-          
-        </DialogPanel>
-      </Dialog>
-    </header>
-  )
+                <button
+                    type="button"
+                    onClick={() => setMobileMenuOpen(true)}
+                    className="lg:hidden inline-flex items-center justify-center rounded-full p-2.5 border border-line text-white hover:border-mint transition-colors"
+                >
+                    <span className="sr-only">Open main menu</span>
+                    <Bars3Icon className="h-6 w-6" aria-hidden="true" />
+                </button>
+            </nav>
+
+            <Dialog as="div" className="lg:hidden" open={mobileMenuOpen} onClose={setMobileMenuOpen}>
+                <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" />
+                <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-ink px-6 py-5 border-l border-line">
+                    <div className="flex items-center justify-between mb-10">
+                        <Logo />
+                        <button
+                            type="button"
+                            className="p-2 text-gray-400 hover:text-white rounded-full transition"
+                            onClick={() => setMobileMenuOpen(false)}
+                        >
+                            <span className="sr-only">Close menu</span>
+                            <XMarkIcon className="h-6 w-6" aria-hidden="true" />
+                        </button>
+                    </div>
+
+                    <div className="flex flex-col">
+                        {navLinks.map((item, index) => (
+                            <a
+                                key={item.name}
+                                href={item.href}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="flex items-baseline gap-4 py-4 border-b border-line text-2xl font-medium hover:text-mint transition-colors animate-fade-up"
+                                style={{ animationDelay: `${index * 60}ms` }}
+                            >
+                                <span className="text-xs text-mint">0{index + 1}</span>
+                                {item.name}
+                            </a>
+                        ))}
+                    </div>
+
+                    <a
+                        href="#contact"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="mt-10 flex justify-center rounded-full bg-mint text-mint-ink py-3 font-medium"
+                    >
+                        Start a project
+                    </a>
+                </DialogPanel>
+            </Dialog>
+        </header>
+    )
 }

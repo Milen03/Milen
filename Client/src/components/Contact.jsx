@@ -1,26 +1,25 @@
 import { useState } from 'react'
-import { HiMail, HiUser, HiChat, HiPaperAirplane, HiCheckCircle, HiExclamationCircle } from 'react-icons/hi'
-import { useInView } from 'react-intersection-observer'
+import { HiMail, HiPhone, HiCheckCircle, HiExclamationCircle, HiArrowRight } from 'react-icons/hi'
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
+import { Reveal } from './ui'
+
+const contactLinks = [
+    { icon: HiMail, label: 'milen.atanasovv03@gmail.com', href: 'mailto:milen.atanasovv03@gmail.com' },
+    { icon: HiPhone, label: '0877216068', href: 'tel:0877216068' },
+    { icon: FaLinkedinIn, label: 'LinkedIn', href: 'https://www.linkedin.com/in/milen-atanasov-774670321/' },
+    { icon: FaGithub, label: 'GitHub', href: 'https://github.com/Milen03' },
+]
+
+const inputClass =
+    'w-full rounded-2xl border border-mint/20 bg-mint-ink/60 px-5 py-4 text-white placeholder-mint-soft/40 transition-all focus:border-mint focus:outline-none focus:ring-4 focus:ring-mint/15'
 
 export default function Contact() {
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        message: ''
-    })
+    const [formData, setFormData] = useState({ name: '', email: '', message: '' })
     const [status, setStatus] = useState(null) // 'loading', 'success', 'error'
     const [errorMessage, setErrorMessage] = useState('')
 
-    const { ref, inView } = useInView({
-        threshold: 0.1,
-        triggerOnce: true,
-    })
-
     const handleChange = (e) => {
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value
-        })
+        setFormData({ ...formData, [e.target.name]: e.target.value })
     }
 
     const handleSubmit = async (e) => {
@@ -31,10 +30,8 @@ export default function Contact() {
         try {
             const response = await fetch(`${import.meta.env.VITE_APP_SERVER_URL}/api/contact`, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(formData)
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData),
             })
 
             const data = await response.json()
@@ -47,162 +44,127 @@ export default function Contact() {
                 setStatus('error')
                 setErrorMessage(data.message || 'Something went wrong')
             }
-        } catch (error) {
+        } catch {
             setStatus('error')
             setErrorMessage('Failed to send message. Please try again.')
         }
     }
 
     return (
-        <section id="contact" className="min-h-screen flex items-center justify-center py-24 relative overflow-hidden">
+        <section id="contact" className="py-24 md:py-32">
+            <div className="max-w-6xl mx-auto px-6">
+                <Reveal>
+                    <div className="relative overflow-hidden rounded-[2rem] bg-mint-deep px-6 py-12 md:px-14 md:py-16">
+                        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-mint/20 blur-3xl animate-glow" />
 
-            {/* Фон */}
-            <div className="absolute inset-0 bg-[#0a0a0b]">
-                <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
-                <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
-            </div>
+                        <div className="relative grid gap-12 lg:grid-cols-2">
+                            <div>
+                                <h2 className="text-4xl md:text-5xl font-semibold tracking-tight leading-tight">
+                                    Have a project in mind?
+                                </h2>
+                                <p className="mt-5 text-lg text-mint-soft/80 leading-relaxed max-w-md">
+                                    Tell me about your business and what you need. I'll get back to you within a day.
+                                </p>
+                                <ul className="mt-10 space-y-3">
+                                    {contactLinks.map((link) => {
+                                        const Icon = link.icon
+                                        const external = link.href.startsWith('http')
+                                        return (
+                                            <li key={link.label}>
+                                                <a
+                                                    href={link.href}
+                                                    target={external ? '_blank' : undefined}
+                                                    rel={external ? 'noopener noreferrer' : undefined}
+                                                    className="group inline-flex items-center gap-3 text-gray-200 hover:text-mint transition-colors"
+                                                >
+                                                    <span className="grid h-10 w-10 place-items-center rounded-full border border-mint/25 text-mint transition-colors group-hover:bg-mint group-hover:text-mint-ink">
+                                                        <Icon className="h-4 w-4" />
+                                                    </span>
+                                                    {link.label}
+                                                </a>
+                                            </li>
+                                        )
+                                    })}
+                                </ul>
+                            </div>
 
-            <div className="relative z-10 w-full max-w-4xl mx-auto px-6">
-
-                {/* Заглавие */}
-                <div className="mb-16 flex flex-col items-center text-center">
-                    <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium mb-4">
-                        <HiMail className="w-4 h-4" />
-                        Get In Touch
-                    </span>
-                    <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent mb-4">
-                        Contact Me
-                    </h2>
-                    <p className="text-gray-400 text-lg max-w-2xl leading-relaxed">
-                        Do you have a question or suggestion? Contact me!
-                    </p>
-                </div>
-
-                {/* Форма */}
-                <div 
-                    ref={ref}
-                    className={`relative bg-white/5 border border-white/10 rounded-3xl p-8 md:p-12 transition-all duration-700
-                        ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
-                >
-                    {/* Glow Effect */}
-                    <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-500 rounded-3xl blur-xl opacity-10"></div>
-
-                    <form onSubmit={handleSubmit} className="relative space-y-6">
-
-                        {/* Name & Email Row */}
-                        <div className="grid md:grid-cols-2 gap-6">
-                            
-                            {/* Name */}
-                            <div className="space-y-2">
-                                <label htmlFor="name" className="flex items-center gap-2 text-gray-300 text-sm font-medium">
-                                    <HiUser className="w-4 h-4 text-blue-400" />
-                                    Name
+                            <form onSubmit={handleSubmit} className="space-y-4">
+                                <div className="grid gap-4 sm:grid-cols-2">
+                                    <label className="block">
+                                        <span className="sr-only">Name</span>
+                                        <input
+                                            type="text"
+                                            name="name"
+                                            value={formData.name}
+                                            onChange={handleChange}
+                                            required
+                                            placeholder="Your name"
+                                            className={inputClass}
+                                        />
+                                    </label>
+                                    <label className="block">
+                                        <span className="sr-only">Email</span>
+                                        <input
+                                            type="email"
+                                            name="email"
+                                            value={formData.email}
+                                            onChange={handleChange}
+                                            required
+                                            placeholder="you@company.com"
+                                            className={inputClass}
+                                        />
+                                    </label>
+                                </div>
+                                <label className="block">
+                                    <span className="sr-only">Message</span>
+                                    <textarea
+                                        name="message"
+                                        value={formData.message}
+                                        onChange={handleChange}
+                                        required
+                                        rows={6}
+                                        placeholder="What do you need? A booking system, an online store, something else?"
+                                        className={`${inputClass} resize-none`}
+                                    />
                                 </label>
-                                <input
-                                    type="text"
-                                    id="name"
-                                    name="name"
-                                    value={formData.name}
-                                    onChange={handleChange}
-                                    required
-                                    placeholder="Your name"
-                                    className="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
-                                />
-                            </div>
 
-                            {/* Email */}
-                            <div className="space-y-2">
-                                <label htmlFor="email" className="flex items-center gap-2 text-gray-300 text-sm font-medium">
-                                    <HiMail className="w-4 h-4 text-purple-400" />
-                                    Email
-                                </label>
-                                <input
-                                    type="email"
-                                    id="email"
-                                    name="email"
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    required
-                                    placeholder="your.email@example.com"
-                                    className="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all"
-                                />
-                            </div>
+                                {status === 'success' && (
+                                    <div className="flex items-center gap-3 rounded-2xl border border-mint/30 bg-mint/10 px-5 py-4 text-mint animate-fade-up">
+                                        <HiCheckCircle className="h-6 w-6 shrink-0" />
+                                        <p>Message sent. I'll get back to you soon.</p>
+                                    </div>
+                                )}
+                                {status === 'error' && (
+                                    <div className="flex items-center gap-3 rounded-2xl border border-red-400/30 bg-red-500/10 px-5 py-4 text-red-300 animate-fade-up">
+                                        <HiExclamationCircle className="h-6 w-6 shrink-0" />
+                                        <p>{errorMessage}</p>
+                                    </div>
+                                )}
+
+                                <button
+                                    type="submit"
+                                    disabled={status === 'loading'}
+                                    className="group flex w-full items-center justify-center gap-2 rounded-full bg-mint px-8 py-4 font-semibold text-mint-ink transition-all hover:bg-mint-soft active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+                                >
+                                    {status === 'loading' ? (
+                                        <>
+                                            <svg className="h-5 w-5 animate-spin" viewBox="0 0 24 24">
+                                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                                            </svg>
+                                            Sending…
+                                        </>
+                                    ) : (
+                                        <>
+                                            Send message
+                                            <HiArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                                        </>
+                                    )}
+                                </button>
+                            </form>
                         </div>
-
-                        {/* Message */}
-                        <div className="space-y-2">
-                            <label htmlFor="message" className="flex items-center gap-2 text-gray-300 text-sm font-medium">
-                                <HiChat className="w-4 h-4 text-cyan-400" />
-                                Message
-                            </label>
-                            <textarea
-                                id="message"
-                                name="message"
-                                value={formData.message}
-                                onChange={handleChange}
-                                required
-                                rows={6}
-                                placeholder="Write your message here..."
-                                className="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all resize-none"
-                            />
-                        </div>
-
-                        {/* Status Messages */}
-                        {status === 'success' && (
-                            <div className="flex items-center gap-3 px-5 py-4 rounded-xl bg-green-500/10 border border-green-500/20 text-green-400">
-                                <HiCheckCircle className="w-6 h-6 shrink-0" />
-                                <p>Message sent successfully! I'll get back to you soon.</p>
-                            </div>
-                        )}
-
-                        {status === 'error' && (
-                            <div className="flex items-center gap-3 px-5 py-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400">
-                                <HiExclamationCircle className="w-6 h-6 shrink-0" />
-                                <p>{errorMessage}</p>
-                            </div>
-                        )}
-
-                        {/* Submit Button */}
-                        <button
-                            type="submit"
-                            disabled={status === 'loading'}
-                            className="w-full flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-600 hover:from-blue-500 hover:via-purple-500 hover:to-cyan-500 text-white font-semibold text-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-purple-500/25"
-                        >
-                            {status === 'loading' ? (
-                                <>
-                                    <svg className="animate-spin w-5 h-5" viewBox="0 0 24 24">
-                                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                                    </svg>
-                                    <span>Sending...</span>
-                                </>
-                            ) : (
-                                <>
-                                    <HiPaperAirplane className="w-5 h-5 rotate-90" />
-                                    <span>Send Message</span>
-                                </>
-                            )}
-                        </button>
-                    </form>
-                </div>
-
-                {/* Alternative Contact */}
-                <div className="mt-12 flex flex-wrap justify-center gap-6">
-                    <a 
-                        href="mailto:milen.atanasovv03@gmail.com"
-                        className="flex items-center gap-3 px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-gray-300 hover:border-blue-500/50 hover:text-blue-400 transition-all"
-                    >
-                        <HiMail className="w-5 h-5" />
-                        <span>milen.atanasovv03@gmail.com</span>
-                    </a>
-                    <a 
-                        href="tel:0877216068"
-                        className="flex items-center gap-3 px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-gray-300 hover:border-purple-500/50 hover:text-purple-400 transition-all"
-                    >
-                        <span className="text-lg">📱</span>
-                        <span>0877216068</span>
-                    </a>
-                </div>
+                    </div>
+                </Reveal>
             </div>
         </section>
     )

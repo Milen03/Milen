@@ -1,87 +1,148 @@
+import { HiArrowRight, HiArrowDown } from 'react-icons/hi'
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
+import { CountUp } from './ui'
+
+const stats = [
+    { value: 6, label: 'projects live' },
+    { value: 2, label: 'businesses using them' },
+    { value: 6, decimals: 2, label: 'SoftUni grades' },
+    { text: 'Full-stack', label: 'front to back end' },
+]
+
+// Staggered entrance for hero lines
+const enter = (delay) => ({ className: 'animate-fade-up', style: { animationDelay: `${delay}ms` } })
+
 export default function Hero() {
-  return (
-    <header className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      
-      {/* Фон с градиент и ефекти */}
-      <div className="absolute inset-0 bg-[#0a0a0b]">
-        {/* Градиентни кръгове */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-3xl"></div>
-        
-        {/* Мрежа/Grid ефект */}
-        <div 
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)`,
-            backgroundSize: '40px 40px'
-          }}
-        ></div>
-      </div>
+    return (
+        <section id="top" className="relative overflow-hidden pt-32 md:pt-40">
+            {/* Background: faint grid and slowly drifting glow */}
+            <div className="pointer-events-none absolute inset-0">
+                <div
+                    className="absolute inset-0 opacity-[0.07]"
+                    style={{
+                        backgroundImage:
+                            'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)',
+                        backgroundSize: '64px 64px',
+                        maskImage: 'radial-gradient(ellipse at 30% 20%, black 20%, transparent 70%)',
+                    }}
+                />
+                <div className="absolute -top-32 left-[10%] h-[420px] w-[420px] rounded-full bg-mint/15 blur-3xl animate-glow" />
+                <div
+                    className="absolute top-40 right-[5%] h-[320px] w-[320px] rounded-full bg-teal-700/20 blur-3xl animate-glow"
+                    style={{ animationDelay: '-4s' }}
+                />
+            </div>
 
-      {/* Съдържание */}
-      <div className="relative z-10 max-w-4xl mx-auto px-6 py-16 w-full">
-        <div className="flex flex-col items-center text-center gap-8">
+            <div className="relative max-w-6xl mx-auto px-6">
+                <div className="grid lg:grid-cols-[1.5fr_1fr] gap-14 items-center">
+                    <div>
+                        <p {...enter(0)}>
+                            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-panel/60 px-4 py-1.5 text-sm text-gray-300">
+                                <span className="relative flex h-2 w-2">
+                                    <span className="absolute inline-flex h-full w-full rounded-full bg-mint animate-ping-slow" />
+                                    <span className="relative inline-flex h-2 w-2 rounded-full bg-mint" />
+                                </span>
+                                Available for new projects
+                            </span>
+                        </p>
 
-          {/* Аватар */}
-          <div className="relative">
-            <div className="absolute -inset-3 bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-500 rounded-full blur-xl opacity-60 animate-pulse"></div>
-            <img 
-              src="/milen.JPG"
-              alt="Milen Atanasov"
-              className="relative w-40 h-40 rounded-full border-4 border-white/30 shadow-2xl object-cover"
-              style={{objectPosition: 'center 20%'}}
-            />
-          </div>
+                        <h1
+                            className="mt-6 text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.08] animate-fade-up"
+                            style={{ animationDelay: '120ms' }}
+                        >
+                            Websites for businesses in <span className="text-mint">Veliko Tarnovo</span> and beyond.
+                        </h1>
 
-          {/* Име и Професия */}
-          <div>
-            <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent mb-4">
-              Milen Atanasov
-            </h1>
-            <p className="text-2xl md:text-3xl text-gray-300"></p>
-          </div>
+                        <p
+                            className="mt-6 max-w-xl text-lg text-gray-400 leading-relaxed animate-fade-up"
+                            style={{ animationDelay: '240ms' }}
+                        >
+                            I'm Milen, a full-stack developer. I build booking systems, online stores and web apps,
+                            from the first design to launch on your own domain.
+                        </p>
 
-          {/* Контакти */}
-          <div className="flex flex-wrap items-center justify-center gap-6 text-gray-300 mt-4">
-            <a 
-              href="mailto:milen.atanasovv03@gmail.com" 
-              className="flex items-center gap-2 hover:text-blue-400 transition text-lg bg-white/5 px-4 py-2 rounded-lg border border-white/10"
-            >
-              <span className="text-xl">📧</span>
-              <span>milen.atanasovv03@gmail.com</span>
-            </a>
-            <span className="flex items-center gap-2 text-lg bg-white/5 px-4 py-2 rounded-lg border border-white/10">
-              <span className="text-xl">📱</span> 0877216068
-            </span>
-            <span className="flex items-center gap-2 text-lg bg-white/5 px-4 py-2 rounded-lg border border-white/10">
-              <span className="text-xl">🏠</span> City: Veliko Tarnovo
-            </span>
-          </div>
+                        <div
+                            className="mt-9 flex flex-wrap items-center gap-3 animate-fade-up"
+                            style={{ animationDelay: '360ms' }}
+                        >
+                            <a
+                                href="#work"
+                                className="group inline-flex items-center gap-2 rounded-full bg-mint px-6 py-3 font-medium text-mint-ink hover:bg-mint-soft transition-colors"
+                            >
+                                See my work
+                                <HiArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+                            </a>
+                            <a
+                                href="#contact"
+                                className="group inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-medium hover:border-mint transition-colors"
+                            >
+                                Get in touch
+                                <HiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                            </a>
+                            <div className="flex items-center gap-2 ml-1">
+                                <a
+                                    href="https://www.linkedin.com/in/milen-atanasov-774670321/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="LinkedIn"
+                                    className="grid h-11 w-11 place-items-center rounded-full border border-line text-gray-300 hover:text-mint hover:border-mint transition-colors"
+                                >
+                                    <FaLinkedinIn className="h-4 w-4" />
+                                </a>
+                                <a
+                                    href="https://github.com/Milen03"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="GitHub"
+                                    className="grid h-11 w-11 place-items-center rounded-full border border-line text-gray-300 hover:text-mint hover:border-mint transition-colors"
+                                >
+                                    <FaGithub className="h-4 w-4" />
+                                </a>
+                            </div>
+                        </div>
+                    </div>
 
-          {/* Социални линкове */}
-          <div className="flex items-center gap-4 mt-6">
-            <a
-              href="https://www.linkedin.com/in/milen-atanasov-774670321/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 transition-all text-white font-semibold text-lg shadow-lg shadow-blue-500/25"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://github.com/Milen03"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-4 rounded-xl bg-white/10 border border-white/20 hover:border-purple-400 hover:text-purple-400 hover:bg-purple-500/10 transition-all font-semibold text-lg"
-            >
-              GitHub
-            </a>
-          </div>
+                    {/* Photo with rotating ring */}
+                    <div className="flex justify-center animate-fade-up" style={{ animationDelay: '300ms' }}>
+                        <div className="relative animate-float">
+                            <div
+                                className="absolute -inset-3 rounded-full animate-spin"
+                                style={{
+                                    animationDuration: '14s',
+                                    background: 'conic-gradient(from 0deg, transparent 0%, #5DCAA5 25%, transparent 50%)',
+                                }}
+                            />
+                            <div className="absolute -inset-3 rounded-full bg-ink m-[2px]" />
+                            <img
+                                src="/milen.JPG"
+                                alt="Milen Atanasov"
+                                className="relative h-56 w-56 md:h-72 md:w-72 rounded-full object-cover border border-line"
+                                style={{ objectPosition: 'center 20%' }}
+                            />
+                            <div className="absolute -bottom-2 -left-6 rounded-2xl border border-line bg-panel/90 backdrop-blur px-4 py-2.5 text-sm shadow-xl">
+                                <span className="text-mint font-medium">React</span>
+                                <span className="text-gray-400"> · Node.js</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-          
-        </div>
-      </div>
-    </header>
-  );
+            {/* Stats bar */}
+            <div className="relative mt-20 md:mt-24 border-y border-line">
+                <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-px bg-line">
+                    {stats.map((stat, index) => (
+                        <div key={stat.label} className="bg-ink px-6 py-6 md:py-8">
+                            <div className="animate-fade-up" style={{ animationDelay: `${500 + index * 100}ms` }}>
+                                <div className="text-3xl md:text-4xl font-semibold tracking-tight">
+                                    {stat.text ?? <CountUp value={stat.value} decimals={stat.decimals} />}
+                                </div>
+                                <div className="mt-1 text-sm text-gray-400">{stat.label}</div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    )
 }

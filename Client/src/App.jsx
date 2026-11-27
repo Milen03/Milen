@@ -1,22 +1,25 @@
-import Hero from "./components/Hero";
 import Nav from "./components/Nav";
-import Skills from "./components/Skills";
-import Summary from "./components/Summary";
+import Hero from "./components/Hero";
+import Services from "./components/Services";
 import Projects from "./components/Projects";
-import Certificates from "./components/Certificates";
+import Process from "./components/Process";
+import About from "./components/About";
 import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#0a0a0b] text-white">
+    <div className="min-h-screen bg-ink text-white">
       <Nav />
-      <Hero />
-      <Skills />
-      <Summary />
-      <Projects />
-      <Certificates />
-      <Contact />
-      {/* Тук ще добавим секциите */}
+      <main>
+        <Hero />
+        <Services />
+        <Projects />
+        <Process />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
     </div>
   );
 }
