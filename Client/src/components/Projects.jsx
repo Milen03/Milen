@@ -1,8 +1,22 @@
 import { HiExternalLink } from 'react-icons/hi'
-import { SiLaravel, SiReact, SiNodedotjs, SiPhp, SiFirebase, SiExpress, SiMongodb } from 'react-icons/si'
+import { SiLaravel, SiReact, SiNodedotjs, SiPhp, SiFirebase, SiExpress, SiMongodb, SiTailwindcss } from 'react-icons/si'
 import { useInView } from 'react-intersection-observer'
 
 const projects = [
+    {
+        title: 'TrapBlade Studio',
+        description: 'Full-stack online booking platform for a barbershop in Veliko Tarnovo, live and used by a real client. Customers pick a barber, day and time slot in under a minute. Each barber manages their own monthly schedule, while the owner oversees all barbers and bookings. Role-based access, custom branded design and a custom domain.',
+        link: 'https://trapblade.com',
+        technologies: [
+            { name: 'React', icon: SiReact, color: 'text-cyan-400' },
+            { name: 'Tailwind', icon: SiTailwindcss, color: 'text-sky-400' },
+            { name: 'Node.js', icon: SiNodedotjs, color: 'text-green-500' },
+            { name: 'Express', icon: SiExpress, color: 'text-gray-300' },
+            { name: 'MongoDB', icon: SiMongodb, color: 'text-green-400' },
+        ],
+        gradient: 'from-fuchsia-500 to-rose-500',
+        features: ['Online Booking', 'Barber Schedules', 'Owner Dashboard', 'Role-Based Access']
+    },
     {
         title: 'Car Manager',
         description: 'Car Manager is a personal project for tracking car consumables and maintenance. It reminds you when it is time to change the oil, filters, brake pads, tires and other parts, so you always know what service your car needs and when. Built with React on the front end and a Node.js and Express REST API with MongoDB.',
