@@ -1,7 +1,7 @@
 # Свързване на собствен домейн към сайта (Firebase Hosting)
 
 Сайтът сега е на `https://milen-project-482409.web.app`.
-Тук са стъпките, за да работи и на домейн като `milenatanasov.com`.
+Тук са стъпките, за да работи и на домейн като `milendev.com`.
 
 ## 1. Купи домейн
 
@@ -17,15 +17,15 @@
 
 1. Отвори [Firebase Console](https://console.firebase.google.com/project/milen-project-482409/hosting) → **Hosting**.
 2. Натисни **Add custom domain**.
-3. Въведи домейна без `www` (напр. `milenatanasov.com`).
+3. Въведи домейна без `www` (напр. `milendev.com`).
 4. Firebase ще ти покаже DNS записи:
    - **TXT** запис: доказва, че домейнът е твой
    - **A** записи (IP адреси): насочват домейна към Firebase
 5. Отвори DNS настройките при регистратора и добави **точно** записите от Firebase.
    Изтрий старите A/AAAA записи за `@`, които регистраторът е сложил по подразбиране (например "parking" страница).
    - В Cloudflare записите трябва да са **DNS only** (сив облак), не Proxied.
-6. Повтори **Add custom domain** за `www.milenatanasov.com` и избери
-   **Redirect to milenatanasov.com**, така двата адреса водят към един и същ сайт.
+6. Повтори **Add custom domain** за `www.milendev.com` и избери
+   **Redirect to milendev.com**, така двата адреса водят към един и същ сайт.
 
 DNS промените влизат в сила от няколко минути до 24 часа.
 След това Firebase сам издава безплатен SSL сертификат (https). Статусът в конзолата става **Connected**.
@@ -40,14 +40,14 @@ DNS промените влизат в сила от няколко минути
 1. [Cloud Run](https://console.cloud.google.com/run) → услугата **rest-api** → **Edit & deploy new revision**.
 2. **Variables & Secrets** → **Add variable**:
    - Име: `ALLOWED_ORIGINS`
-   - Стойност: `https://milenatanasov.com,https://www.milenatanasov.com`
+   - Стойност: `https://milendev.com,https://www.milendev.com`
 3. **Deploy**.
 
 Или от терминала:
 
 ```bash
 gcloud run services update rest-api --region europe-west4 \
-  --update-env-vars "^@^ALLOWED_ORIGINS=https://milenatanasov.com,https://www.milenatanasov.com"
+  --update-env-vars "^@^ALLOWED_ORIGINS=https://milendev.com,https://www.milendev.com"
 ```
 
 (Първо трябва да е деплойната новата версия на `Rest-api/config/config.js`, която чете `ALLOWED_ORIGINS`.)
